@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://neftysha.github.io/sitemap.xml

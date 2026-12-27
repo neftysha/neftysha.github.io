@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KULT Barber — Брутальная мужская парикмахерская | Концепт Nefsy Studio</title>
+  <meta name="description" content="Дерзкий брутальный концепт барбершопа: стрижки, фейды, оформление бороды, выбор мастера и онлайн-запись." />
+  <meta name="theme-color" content="#0a0a0a" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ff3b1f'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' fill='%230a0a0a' font-family='sans-serif' font-size='20' font-weight='900'%3EK%3C/text%3E%3C/svg%3E" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&family=Oswald:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0a0a0a;
+      --surface: #121212;
+      --ink: #f4f4f0;
+      --muted: #9a9a94;
+      --line: #2a2a28;
+      --accent: #ff3b1f;
+      --accent-dark: #d62d13;
+    }
+    * { box-sizing: border-box; }
+    html {
+      scroll-behavior: smooth;
+      font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+    }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    .font-brutal {
+      font-family: "Oswald", "Inter", sans-serif;
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+    }
+    .grid-bg {
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marquee 18s linear infinite;
+    }
+    .marquee-track:hover {
+      animation-play-state: paused;
+    }
+    .hard-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .hard-card:hover {
+      border-color: var(--accent);
+      transform: translate(-3px, -3px);
+      box-shadow: 5px 5px 0 0 var(--accent);
+    }
+    .btn-brutal {
+      background: var(--accent);
+      color: #0a0a0a;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+    }
+    .btn-brutal:hover {
+      background: #ff5238;
+      transform: translate(-2px, -2px);
+      box-shadow: 4px 4px 0 0 #f4f4f0;
+    }
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    @keyframes toastPop {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .toast-in { animation: toastPop 0.2s ease forwards; }
+  </style>
+</head>
+<body class="selection:bg-[#ff3b1f] selection:text-[#0a0a0a]">
+
+  <!-- Демо-плашка -->
+  <div class="border-b border-[#2a2a28] bg-[#ff3b1f] px-4 py-1.5 text-center text-[11px] font-black uppercase tracking-[0.12em] text-[#0a0a0a]">
+    <span>Демо-концепт от </span>
+    <a href="https://neftysha.github.io/" class="underline decoration-2 underline-offset-2 hover:text-white">Nefsy Studio</a>
+    <span class="hidden sm:inline"> // Нужен такой же дерзкий сайт под твой бизнес?</span>
+  </div>
+
+  <!-- Header -->
+  <header class="sticky top-0 z-40 border-b border-[#2a2a28] bg-[#0a0a0a]/95 backdrop-blur-sm">
+    <div class="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
+      <a href="#top" class="flex items-center gap-2.5">
+        <span class="flex h-8 w-8 items-center justify-center bg-[#ff3b1f] font-brutal text-lg font-bold text-[#0a0a0a]">K</span>
+        <span class="font-brutal text-xl font-bold tracking-tight text-[#f4f4f0]">KULT<span class="text-[#ff3b1f]">//</span>BARBER</span>
+      </a>
+
+      <nav class="hidden items-center gap-8 text-xs font-bold uppercase tracking-[0.16em] text-[#9a9a94] md:flex">
+        <a href="#services" class="transition hover:text-[#ff3b1f]">Прайс</a>
+        <a href="#masters" class="transition hover:text-[#ff3b1f]">Команда</a>
+        <a href="#booking" class="transition hover:text-[#ff3b1f]">Запись</a>
+        <a href="#vibe" class="transition hover:text-[#ff3b1f]">Манифест</a>
+      </nav>
+
+      <a href="#booking" class="btn-brutal inline-flex min-h-[38px] items-center px-5 text-xs">
+        Забиться
+      </a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="grid-bg relative border-b border-[#2a2a28] px-4 pt-12 pb-16 sm:px-6 sm:pt-20 sm:pb-24">
+      <div class="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-12">
+        <div class="lg:col-span-8">
+          <div class="inline-flex items-center gap-2.5 border border-[#ff3b1f] bg-[#ff3b1f]/10 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.16em] text-[#ff3b1f]">
+            <span class="h-2 w-2 bg-[#ff3b1f]"></span>
+            Патриаршие · 10:00 — 22:00 · Без выходных
+          </div>
+
+          <h1 class="font-brutal mt-6 text-5xl font-bold leading-[0.94] text-[#f4f4f0] sm:text-7xl lg:text-[5.5rem]">
+            Не просто стрижка.<br />
+            <span class="text-[#ff3b1f]">Твой характер.</span>
+          </h1>
+
+          <p class="mt-6 max-w-xl text-base leading-relaxed text-[#9a9a94] sm:text-lg">
+            Жёсткая геометрия фейдов, чистая работа опасной бритвой, крепкий эспрессо и ноль лишней болтовни. Заходишь с улицы — выходишь в форме.
+          </p>
+
+          <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+            <a href="#booking" class="btn-brutal inline-flex min-h-[54px] items-center justify-center px-8 text-sm">
+              Занять кресло →
+            </a>
+            <a href="#services" class="inline-flex min-h-[54px] items-center justify-center border border-[#f4f4f0]/40 bg-transparent px-8 text-sm font-bold uppercase tracking-[0.08em] text-[#f4f4f0] transition hover:border-[#ff3b1f] hover:text-[#ff3b1f]">
+              Прайс-лист
+            </a>
+          </div>
+
+          <div class="mt-12 grid grid-cols-3 gap-4 border-t border-[#2a2a28] pt-6">
+            <div>
+              <div class="font-brutal text-3xl font-bold text-[#ff3b1f] sm:text-4xl">4.9</div>
+              <div class="mt-0.5 text-[11px] font-semibold uppercase tracking-wider text-[#9a9a94]">Яндекс Карты</div>
+            </div>
+            <div>
+              <div class="font-brutal text-3xl font-bold text-[#f4f4f0] sm:text-4xl">6+</div>
+              <div class="mt-0.5 text-[11px] font-semibold uppercase tracking-wider text-[#9a9a94]">Лет стажа</div>
+            </div>
+            <div>
+              <div class="font-brutal text-3xl font-bold text-[#f4f4f0] sm:text-4xl">1200+</div>
+              <div class="mt-0.5 text-[11px] font-semibold uppercase tracking-wider text-[#9a9a94]">Стрижек в месяц</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-4">
+          <div class="border-2 border-[#ff3b1f] bg-[#121212] p-6 shadow-[8px_8px_0_0_#ff3b1f] sm:p-7">
+            <div class="flex items-center justify-between border-b border-[#2a2a28] pb-3">
+              <span class="text-[11px] font-black uppercase tracking-[0.18em] text-[#9a9a94]">Первый визит</span>
+              <span class="bg-[#ff3b1f] px-2 py-0.5 text-xs font-black text-[#0a0a0a]">-20%</span>
+            </div>
+            <h2 class="font-brutal mt-5 text-3xl font-bold leading-none text-[#f4f4f0]">
+              Стрижка<br />+ Борода
+            </h2>
+            <p class="mt-3 text-sm leading-relaxed text-[#9a9a94]">
+              Полная перезагрузка: подбор формы, фейд или классика, бритьё с распариванием, укладка.
+            </p>
+            <div class="mt-6 grid grid-cols-2 gap-3 border-t border-[#2a2a28] pt-5">
+              <div>
+                <div class="text-[10px] font-bold uppercase tracking-wider text-[#9a9a94]">Цена</div>
+                <div class="font-brutal text-2xl font-bold text-[#ff3b1f]">2 400 ₽</div>
+              </div>
+              <div>
+                <div class="text-[10px] font-bold uppercase tracking-wider text-[#9a9a94]">Время</div>
+                <div class="font-brutal text-2xl font-bold text-[#f4f4f0]">90 МИН</div>
+              </div>
+            </div>
+            <a href="#booking" class="btn-brutal mt-6 flex min-h-[48px] w-full items-center justify-center text-xs">
+              Забрать комбо
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Бегущая строка -->
+    <div class="overflow-hidden border-b border-[#2a2a28] bg-[#ff3b1f] py-3 text-[#0a0a0a]">
+      <div class="marquee-track font-brutal text-lg font-bold tracking-[0.06em] sm:text-xl">
+        <span class="px-6">FADE &amp; TEXTURE //</span>
+        <span class="px-6">ОПАСНАЯ БРИТВА //</span>
+        <span class="px-6">ОФОРМЛЕНИЕ БОРОДЫ //</span>
+        <span class="px-6">НОЛЬ ВОДЫ //</span>
+        <span class="px-6">КРЕПКИЙ КОФЕ //</span>
+        <span class="px-6">FADE &amp; TEXTURE //</span>
+        <span class="px-6">ОПАСНАЯ БРИТВА //</span>
+        <span class="px-6">ОФОРМЛЕНИЕ БОРОДЫ //</span>
+        <span class="px-6">НОЛЬ ВОДЫ //</span>
+        <span class="px-6">КРЕПКИЙ КОФЕ //</span>
+      </div>
+    </div>
+
+    <!-- Прайс-лист -->
+    <section id="services" class="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
+      <div class="reveal flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
+        <div>
+          <span class="text-xs font-black uppercase tracking-[0.2em] text-[#ff3b1f]">// Прайс-лист</span>
+          <h2 class="font-brutal mt-2 text-4xl font-bold text-[#f4f4f0] sm:text-5xl">Услуги и цены</h2>
+        </div>
+        <div id="cat-filters" class="flex flex-wrap gap-2">
+          <button type="button" data-cat="all" class="cat-btn bg-[#ff3b1f] px-4 py-2 text-xs font-black uppercase tracking-wider text-[#0a0a0a]">Все</button>
+          <button type="button" data-cat="hair" class="cat-btn border border-[#2a2a28] bg-[#121212] px-4 py-2 text-xs font-bold uppercase tracking-wider text-[#9a9a94] hover:border-[#f4f4f0] hover:text-[#f4f4f0]">Стрижки</button>
+          <button type="button" data-cat="beard" class="cat-btn border border-[#2a2a28] bg-[#121212] px-4 py-2 text-xs font-bold uppercase tracking-wider text-[#9a9a94] hover:border-[#f4f4f0] hover:text-[#f4f4f0]">Борода</button>
+          <button type="button" data-cat="care" class="cat-btn border border-[#2a2a28] bg-[#121212] px-4 py-2 text-xs font-bold uppercase tracking-wider text-[#9a9a94] hover:border-[#f4f4f0] hover:text-[#f4f4f0]">Уход</button>
+        </div>
+      </div>
+
+      <div id="price-list" class="mt-10 grid gap-4 md:grid-cols-2"></div>
+    </section>
+
+    <!-- Барберы -->
+    <section id="masters" class="border-y border-[#2a2a28] bg-[#121212]/60">
+      <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
+        <div class="reveal">
+          <span class="text-xs font-black uppercase tracking-[0.2em] text-[#ff3b1f]">// Команда</span>
+          <h2 class="font-brutal mt-2 text-4xl font-bold text-[#f4f4f0] sm:text-5xl">Наши мастера</h2>
+        </div>
+
+        <div class="mt-10 grid gap-6 md:grid-cols-3">
+          <article class="reveal hard-card p-6">
+            <div class="flex items-center justify-between border-b border-[#2a2a28] pb-4">
+              <span class="font-brutal text-4xl font-bold text-[#ff3b1f]">01</span>
+              <span class="bg-[#2a2a28] px-2.5 py-1 text-[10px] font-black uppercase tracking-widest text-[#f4f4f0]">8 лет стажа</span>
+            </div>
+            <h3 class="font-brutal mt-5 text-2xl font-bold text-[#f4f4f0]">Артём Громов</h3>
+            <p class="mt-1 text-xs font-bold uppercase tracking-wider text-[#ff3b1f]">Бренд-барбер</p>
+            <p class="mt-3 text-sm leading-relaxed text-[#9a9a94]">Чёткая классика, удлинённые формы и идеальный баланс под форму черепа и рост волос.</p>
+          </article>
+
+          <article class="reveal hard-card p-6">
+            <div class="flex items-center justify-between border-b border-[#2a2a28] pb-4">
+              <span class="font-brutal text-4xl font-bold text-[#ff3b1f]">02</span>
+              <span class="bg-[#2a2a28] px-2.5 py-1 text-[10px] font-black uppercase tracking-widest text-[#f4f4f0]">6 лет стажа</span>
+            </div>
+            <h3 class="font-brutal mt-5 text-2xl font-bold text-[#f4f4f0]">Максим Ветров</h3>
+            <p class="mt-1 text-xs font-bold uppercase tracking-wider text-[#ff3b1f]">Старший барбер</p>
+            <p class="mt-3 text-sm leading-relaxed text-[#9a9a94]">Эксперт по скин-фейдам, жёстким коротким стрижкам и острой геометрии бороды.</p>
+          </article>
+
+          <article class="reveal hard-card p-6">
+            <div class="flex items-center justify-between border-b border-[#2a2a28] pb-4">
+              <span class="font-brutal text-4xl font-bold text-[#ff3b1f]">03</span>
+              <span class="bg-[#2a2a28] px-2.5 py-1 text-[10px] font-black uppercase tracking-widest text-[#f4f4f0]">5 лет стажа</span>
+            </div>
+            <h3 class="font-brutal mt-5 text-2xl font-bold text-[#f4f4f0]">Денис Соколов</h3>
+            <p class="mt-1 text-xs font-bold uppercase tracking-wider text-[#ff3b1f]">Барбер</p>
+            <p class="mt-3 text-sm leading-relaxed text-[#9a9a94]">Королевское бритьё опасной бритвой, горячие полотенца и камуфляж седины.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Онлайн-запись -->
+    <section id="booking" class="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
+      <div class="grid border-2 border-[#2a2a28] bg-[#121212] lg:grid-cols-12">
+        <div class="flex flex-col justify-between border-b border-[#2a2a28] bg-[#ff3b1f] p-7 text-[#0a0a0a] sm:p-10 lg:col-span-5 lg:border-r lg:border-b-0">
+          <div>
+            <span class="inline-block bg-[#0a0a0a] px-2.5 py-1 text-[10px] font-black uppercase tracking-[0.18em] text-[#ff3b1f]">Бронь кресла</span>
+            <h2 class="font-brutal mt-4 text-4xl font-bold leading-none sm:text-5xl">Забери своё время</h2>
+            <p class="mt-4 text-sm font-medium leading-relaxed text-[#0a0a0a]/85">
+              Подтверждаем запись в Telegram или по телефону за 5 минут. Услугу можно кликнуть прямо в прайс-листе выше.
+            </p>
+            <div class="mt-8 space-y-2.5 border-t border-[#0a0a0a]/20 pt-6 text-sm font-bold">
+              <p>📍 Москва, Малая Бронная, 18</p>
+              <p>⏰ Ежедневно, 10:00 — 22:00</p>
+              <p>TG: @kult_barber_demo</p>
+            </div>
+          </div>
+          <p class="mt-8 text-[11px] font-bold uppercase tracking-wider text-[#0a0a0a]/70">
+            * Демо-концепт Nefsy Studio
+          </p>
+        </div>
+
+        <div class="p-7 sm:p-10 lg:col-span-7">
+          <form id="barber-form" class="flex flex-col gap-5">
+            <div class="grid gap-4 sm:grid-cols-2">
+              <div>
+                <label class="mb-1.5 block text-[11px] font-bold uppercase tracking-wider text-[#9a9a94]">Услуга</label>
+                <select id="bf-service" class="min-h-[48px] w-full border border-[#2a2a28] bg-[#0a0a0a] px-3.5 text-sm font-medium text-[#f4f4f0] outline-none focus:border-[#ff3b1f]"></select>
+              </div>
+              <div>
+                <label class="mb-1.5 block text-[11px] font-bold uppercase tracking-wider text-[#9a9a94]">Мастер</label>
+                <select id="bf-master" class="min-h-[48px] w-full border border-[#2a2a28] bg-[#0a0a0a] px-3.5 text-sm font-medium text-[#f4f4f0] outline-none focus:border-[#ff3b1f]">
+                  <option>Любой свободный</option>
+                  <option>Артём Громов</option>
+                  <option>Максим Ветров</option>
+                  <option>Денис Соколов</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label class="mb-1.5 block text-[11px] font-bold uppercase tracking-wider text-[#9a9a94]">Время</label>
+              <div id="time-slots" class="flex flex-wrap gap-2">
+                <button type="button" class="slot-btn border border-[#ff3b1f] bg-[#ff3b1f] px-4 py-2 text-xs font-black text-[#0a0a0a]">12:00</button>
+                <button type="button" class="slot-btn border border-[#2a2a28] bg-[#0a0a0a] px-4 py-2 text-xs font-bold text-[#f4f4f0] hover:border-[#ff3b1f]">14:30</button>
+                <button type="button" class="slot-btn border border-[#2a2a28] bg-[#0a0a0a] px-4 py-2 text-xs font-bold text-[#f4f4f0] hover:border-[#ff3b1f]">16:00</button>
+                <button type="button" class="slot-btn border border-[#2a2a28] bg-[#0a0a0a] px-4 py-2 text-xs font-bold text-[#f4f4f0] hover:border-[#ff3b1f]">18:30</button>
+                <button type="button" class="slot-btn border border-[#2a2a28] bg-[#0a0a0a] px-4 py-2 text-xs font-bold text-[#f4f4f0] hover:border-[#ff3b1f]">20:00</button>
+              </div>
+            </div>
+
+            <div class="grid gap-4 sm:grid-cols-2">
+              <div>
+                <label class="mb-1.5 block text-[11px] font-bold uppercase tracking-wider text-[#9a9a94]">Твоё имя</label>
+                <input id="bf-name" type="text" placeholder="Иван" class="min-h-[48px] w-full border border-[#2a2a28] bg-[#0a0a0a] px-3.5 text-sm text-[#f4f4f0] outline-none placeholder:text-[#555550] focus:border-[#ff3b1f]" required />
+              </div>
+              <div>
+                <label class="mb-1.5 block text-[11px] font-bold uppercase tracking-wider text-[#9a9a94]">Телефон или Telegram</label>
+                <input id="bf-phone" type="text" placeholder="+7 (999) 000-00-00" class="min-h-[48px] w-full border border-[#2a2a28] bg-[#0a0a0a] px-3.5 text-sm text-[#f4f4f0] outline-none placeholder:text-[#555550] focus:border-[#ff3b1f]" required />
+              </div>
+            </div>
+
+            <button type="submit" class="btn-brutal mt-2 min-h-[54px] w-full text-sm">
+              Подтвердить запись (демо)
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Манифест / Вайб -->
+    <section id="vibe" class="border-t border-[#2a2a28] px-4 py-14 sm:px-6">
+      <div class="mx-auto grid max-w-6xl gap-4 sm:grid-cols-3">
+        <div class="border border-[#2a2a28] bg-[#121212] p-6">
+          <div class="font-brutal text-lg font-bold text-[#ff3b1f]">01 // Кофе и бар</div>
+          <p class="mt-1.5 text-xs leading-relaxed text-[#9a9a94]">Двойной эспрессо, холодные лимонады и вода — наливаем сразу на входе бесплатно.</p>
+        </div>
+        <div class="border border-[#2a2a28] bg-[#121212] p-6">
+          <div class="font-brutal text-lg font-bold text-[#ff3b1f]">02 // Стерильность</div>
+          <p class="mt-1.5 text-xs leading-relaxed text-[#9a9a94]">Трёхэтапная дезинфекция инструмента. Крафт-пакеты вскрываются строго при тебе.</p>
+        </div>
+        <div class="border border-[#2a2a28] bg-[#121212] p-6">
+          <div class="font-brutal text-lg font-bold text-[#ff3b1f]">03 // Парковка</div>
+          <p class="mt-1.5 text-xs leading-relaxed text-[#9a9a94]">Придержим место во дворе — просто напиши в комментарии к записи.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-[#2a2a28] bg-[#0a0a0a] px-4 py-8 sm:px-6">
+    <div class="mx-auto flex max-w-6xl flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
+      <div class="text-xs font-medium text-[#9a9a94]">© 2026 KULT // BARBER · Демо-концепт для портфолио.</div>
+      <a href="https://neftysha.github.io/" class="text-xs font-black uppercase tracking-wider text-[#ff3b1f] hover:underline">← Вернуться в Nefsy Studio</a>
+    </div>
+  </footer>
+
+  <div id="toast-box" class="pointer-events-none fixed bottom-6 left-1/2 z-50 flex -translate-x-1/2 flex-col gap-2"></div>
+
+  <script>
+    (function () {
+      const SERVICES = [
+        { id: "cut", cat: "hair", name: "Мужская стрижка", time: "60 мин", price: "2 000 ₽" },
+        { id: "combo", cat: "hair", name: "Стрижка + Борода", time: "90 мин", price: "3 000 ₽" },
+        { id: "fade", cat: "hair", name: "Скин-фейд / Машинка", time: "45 мин", price: "1 600 ₽" },
+        { id: "beard", cat: "beard", name: "Моделирование бороды", time: "45 мин", price: "1 400 ₽" },
+        { id: "shave", cat: "beard", name: "Королевское бритьё", time: "50 мин", price: "1 800 ₽" },
+        { id: "camo", cat: "care", name: "Камуфляж седины", time: "30 мин", price: "1 500 ₽" }
+      ];
+
+      let activeCat = "all";
+      let selectedSlot = "12:00";
+
+      function toast(msg) {
+        const box = document.getElementById("toast-box");
+        const el = document.createElement("div");
+        el.className = "toast-in border-2 border-[#ff3b1f] bg-[#0a0a0a] px-5 py-3 text-xs font-black uppercase tracking-wider text-[#f4f4f0] shadow-[4px_4px_0_0_#ff3b1f]";
+        el.textContent = msg;
+        box.appendChild(el);
+        setTimeout(() => {
+          el.style.opacity = "0";
+          el.style.transition = "opacity 0.2s";
+          setTimeout(() => el.remove(), 220);
+        }, 2600);
+      }
+
+      const sel = document.getElementById("bf-service");
+      sel.innerHTML = SERVICES.map(s => `<option value="${s.name}">${s.name} — ${s.price}</option>`).join("");
+
+      function renderPrices() {
+        const wrap = document.getElementById("price-list");
+        const list = activeCat === "all" ? SERVICES : SERVICES.filter(s => s.cat === activeCat);
+        wrap.innerHTML = list.map(s => `
+          <div class="hard-card flex items-center justify-between gap-4 p-5">
+            <div>
+              <h3 class="font-brutal text-xl font-bold text-[#f4f4f0]">${s.name}</h3>
+              <p class="mt-0.5 text-[11px] font-bold uppercase tracking-wider text-[#9a9a94]">${s.time}</p>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="font-brutal text-xl font-bold text-[#ff3b1f]">${s.price}</span>
+              <button type="button" data-pick="${s.name}" class="pick-btn border border-[#ff3b1f] bg-transparent px-3 py-1.5 text-[11px] font-black uppercase tracking-wider text-[#f4f4f0] transition hover:bg-[#ff3b1f] hover:text-[#0a0a0a]">Выбрать</button>
+            </div>
+          </div>
+        `).join("");
+
+        wrap.querySelectorAll(".pick-btn").forEach(btn => {
+          btn.addEventListener("click", () => {
+            sel.value = btn.getAttribute("data-pick");
+            document.getElementById("booking").scrollIntoView({ behavior: "smooth" });
+          });
+        });
+      }
+
+      document.querySelectorAll(".cat-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeCat = btn.getAttribute("data-cat");
+          document.querySelectorAll(".cat-btn").forEach(b => {
+            b.className = b === btn
+              ? "cat-btn bg-[#ff3b1f] px-4 py-2 text-xs font-black uppercase tracking-wider text-[#0a0a0a]"
+              : "cat-btn border border-[#2a2a28] bg-[#121212] px-4 py-2 text-xs font-bold uppercase tracking-wider text-[#9a9a94] hover:border-[#f4f4f0] hover:text-[#f4f4f0]";
+          });
+          renderPrices();
+        });
+      });
+
+      document.querySelectorAll(".slot-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          selectedSlot = btn.textContent;
+          document.querySelectorAll(".slot-btn").forEach(b => {
+            b.className = b === btn
+              ? "slot-btn border border-[#ff3b1f] bg-[#ff3b1f] px-4 py-2 text-xs font-black text-[#0a0a0a]"
+              : "slot-btn border border-[#2a2a28] bg-[#0a0a0a] px-4 py-2 text-xs font-bold text-[#f4f4f0] hover:border-[#ff3b1f]";
+          });
+        });
+      });
+
+      document.getElementById("barber-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        toast(`Кресло на ${selectedSlot} занято (демо)`);
+        e.target.reset();
+      });
+
+      const obs = new IntersectionObserver((entries, o) => {
+        entries.forEach(en => {
+          if (en.isIntersecting) {
+            en.target.classList.add("is-visible");
+            o.unobserve(en.target);
+          }
+        });
+      }, { threshold: 0.1 });
+      document.querySelectorAll(".reveal").forEach(el => obs.observe(el));
+
+      renderPrices();
+    })();
+  </script>
+</body>
+</html>

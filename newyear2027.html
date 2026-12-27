@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nefsy Gift Lab 2027 — Премиальная новогодняя коллекция подарков</title>
+  <meta name="description" content="Праздничная новогодняя витрина подарков 2027: тёплое сияние гирлянд, хвойно-золотой стиль, подборщик боксов по бюджету, квиз, упаковка, отзывы, доставка, FAQ и адвент-сюрприз." />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,600&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-pine: #041310;
+      --bg-pine-2: #071e19;
+      --card-glass: rgba(9, 30, 25, 0.72);
+      --gold: #e6c27a;
+      --gold-bright: #fae3aa;
+      --gold-deep: #b88a36;
+      --crimson: #8e1d2f;
+      --line-gold: rgba(230, 194, 122, 0.24);
+      --cream: #faf5ea;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    html, body {
+      margin: 0;
+      min-height: 100%;
+      background: radial-gradient(circle at 18% 0%, #0d332a 0%, #051512 48%, #030c0a 100%);
+      color: var(--cream);
+      font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .font-serif-accent {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-style: italic;
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: "Plus Jakarta Sans", "Inter", ui-sans-serif, sans-serif;
+      letter-spacing: -0.025em;
+    }
+
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+
+    /* Ambient festive warm glow */
+    .ambient-glow {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(ellipse 55% 40% at 85% 12%, rgba(230, 194, 122, 0.14), transparent 65%),
+        radial-gradient(ellipse 50% 45% at 10% 35%, rgba(142, 29, 47, 0.18), transparent 68%),
+        radial-gradient(ellipse 60% 40% at 50% 95%, rgba(230, 194, 122, 0.08), transparent 70%);
+    }
+
+    #fx-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Fairy lights garland */
+    .garland-wrap {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 36px;
+      z-index: 45;
+      pointer-events: none;
+      display: flex;
+      justify-content: space-around;
+      align-items: flex-start;
+      padding: 0 12px;
+      overflow: hidden;
+    }
+    .garland-wire {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 12px;
+      border-bottom: 1px solid rgba(230, 194, 122, 0.25);
+      border-radius: 0 0 50% 50% / 0 0 100% 100%;
+      pointer-events: none;
+      z-index: 44;
+    }
+    .bulb {
+      width: 7px; height: 11px;
+      border-radius: 50% 50% 45% 45%;
+      margin-top: 8px;
+      position: relative;
+      animation: twinkle 2.8s ease-in-out infinite;
+    }
+    .bulb::before {
+      content: "";
+      position: absolute;
+      top: -4px; left: 1.5px;
+      width: 4px; height: 4px;
+      border-radius: 1px;
+      background: #1b2e29;
+    }
+    .bulb-gold {
+      background: #ffe08a;
+      box-shadow: 0 0 10px 2px rgba(255, 214, 102, 0.85), 0 0 22px 4px rgba(230, 194, 122, 0.45);
+    }
+    .bulb-warm {
+      background: #fff2cc;
+      box-shadow: 0 0 10px 2px rgba(255, 240, 190, 0.85), 0 0 20px 3px rgba(255, 210, 120, 0.35);
+      animation-delay: 0.9s;
+    }
+    .bulb-ruby {
+      background: #ff6b81;
+      box-shadow: 0 0 10px 2px rgba(220, 60, 85, 0.85), 0 0 20px 3px rgba(180, 40, 60, 0.4);
+      animation-delay: 1.7s;
+    }
+    @keyframes twinkle {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.86); }
+    }
+
+    /* Gold shimmer text */
+    .text-gold-gradient {
+      background: linear-gradient(120deg, #b88a36 0%, #fae3aa 42%, #e6c27a 62%, #b88a36 100%);
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: goldShimmer 6s linear infinite;
+    }
+    @keyframes goldShimmer { to { background-position: 220% center; } }
+
+    /* Marquee */
+    .marquee-wrap {
+      overflow: hidden;
+      border-top: 1px solid rgba(230, 194, 122, 0.2);
+      border-bottom: 1px solid rgba(230, 194, 122, 0.2);
+      background: linear-gradient(90deg, rgba(142, 29, 47, 0.25), rgba(12, 39, 32, 0.65), rgba(142, 29, 47, 0.25));
+      backdrop-filter: blur(10px);
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      gap: 2.5rem;
+      animation: marquee 28s linear infinite;
+    }
+    .marquee-wrap:hover .marquee-track { animation-play-state: paused; }
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* Luxury glass cards */
+    .luxe-card {
+      background: linear-gradient(160deg, rgba(12, 39, 32, 0.78) 0%, rgba(5, 20, 17, 0.88) 100%);
+      border: 1px solid var(--line-gold);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow:
+        0 20px 55px rgba(0, 0, 0, 0.45),
+        inset 0 1px 0 rgba(250, 227, 170, 0.2);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    .luxe-card:hover {
+      border-color: rgba(250, 227, 170, 0.55);
+      box-shadow:
+        0 26px 65px rgba(0, 0, 0, 0.55),
+        0 0 28px rgba(230, 194, 122, 0.14),
+        inset 0 1px 0 rgba(250, 227, 170, 0.35);
+    }
+
+    .gold-btn {
+      background: linear-gradient(135deg, #c79a42 0%, #f0d08a 50%, #c79a42 100%);
+      color: #161209;
+      box-shadow: 0 10px 30px rgba(230, 194, 122, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+      transition: transform 0.22s ease, box-shadow 0.22s ease, filter 0.22s ease;
+    }
+    .gold-btn:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.06);
+      box-shadow: 0 14px 38px rgba(230, 194, 122, 0.48);
+    }
+
+    .ruby-badge {
+      background: linear-gradient(135deg, #9f2035 0%, #6e1120 100%);
+      border: 1px solid rgba(250, 227, 170, 0.35);
+      box-shadow: 0 4px 14px rgba(142, 29, 47, 0.4);
+    }
+
+    .budget-chip, .quiz-chip {
+      border: 1px solid rgba(230, 194, 122, 0.22);
+      background: rgba(12, 39, 32, 0.55);
+      color: #e8e0cf;
+      transition: all 0.22s ease;
+    }
+    .budget-chip:hover, .quiz-chip:hover { border-color: rgba(250, 227, 170, 0.5); }
+    .budget-chip.is-active, .quiz-chip.is-active {
+      background: linear-gradient(135deg, rgba(230, 194, 122, 0.26), rgba(142, 29, 47, 0.28));
+      border-color: var(--gold-bright);
+      color: var(--gold-bright);
+      box-shadow: 0 0 20px rgba(230, 194, 122, 0.22);
+    }
+
+    .ribbon-corner {
+      position: absolute;
+      top: 14px; right: -28px;
+      transform: rotate(35deg);
+      background: linear-gradient(135deg, #a31f34, #701121);
+      color: #fae3aa;
+      font-size: 9px; font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 4px 32px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+      border-top: 1px solid rgba(250, 227, 170, 0.4);
+      border-bottom: 1px solid rgba(250, 227, 170, 0.4);
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+    .float-slow { animation: floatSlow 5s ease-in-out infinite; }
+
+    .ornament-divider {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      color: var(--gold);
+      opacity: 0.75;
+    }
+    .ornament-divider::before,
+    .ornament-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(230, 194, 122, 0.45), transparent);
+    }
+
+    .modal-backdrop {
+      background: rgba(2, 10, 8, 0.78);
+      backdrop-filter: blur(12px);
+    }
+
+    .advent-card {
+      position: relative;
+      cursor: pointer;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+    .advent-card:hover { transform: translateY(-3px); }
+    .advent-card.is-opened {
+      background: linear-gradient(145deg, rgba(142, 29, 47, 0.35), rgba(12, 39, 32, 0.85));
+      border-color: var(--gold-bright);
+    }
+
+    /* FAQ Accordion */
+    details.faq-item summary { list-style: none; cursor: pointer; }
+    details.faq-item summary::-webkit-details-marker { display: none; }
+    details.faq-item[open] .faq-icon { transform: rotate(45deg); color: var(--gold-bright); }
+    .faq-icon { transition: transform 0.25s ease; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .bulb, .float-slow, .text-gold-gradient, .marquee-track { animation: none; }
+    }
+  </style>
+</head>
+<body class="relative">
+  <div class="ambient-glow" aria-hidden="true"></div>
+  <canvas id="fx-canvas" aria-hidden="true"></canvas>
+
+  <!-- Festive Garland -->
+  <div class="garland-wire" aria-hidden="true"></div>
+  <div class="garland-wrap" aria-hidden="true" id="garland"></div>
+
+  <!-- Header -->
+  <header class="sticky top-0 z-30 border-b border-[#e6c27a]/15 bg-[#041310]/80 backdrop-blur-lg pt-3">
+    <div class="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
+      <a href="index.html" class="flex items-center gap-2.5 text-[#faf5ea]">
+        <span class="flex h-9 w-9 items-center justify-center rounded-xl border border-[#e6c27a]/45 bg-gradient-to-br from-[#8e1d2f] to-[#520d18] text-[#fae3aa] shadow-lg">✦</span>
+        <div>
+          <div class="font-display text-sm font-extrabold tracking-tight leading-none sm:text-base">
+            NEFSY<span class="text-[#e6c27a]">.</span>GIFT LAB
+          </div>
+          <div class="mt-0.5 text-[10px] font-medium uppercase tracking-[0.2em] text-[#e6c27a]/80">Holiday Edition 2027</div>
+        </div>
+      </a>
+
+      <nav class="hidden items-center gap-5 text-xs font-medium text-[#e6decb]/80 md:flex">
+        <a href="#picker" class="transition hover:text-[#fae3aa]">Боксы</a>
+        <a href="#quiz" class="transition hover:text-[#fae3aa]">Подбор</a>
+        <a href="#unboxing" class="transition hover:text-[#fae3aa]">Упаковка</a>
+        <a href="#reviews" class="transition hover:text-[#fae3aa]">Отзывы</a>
+        <a href="#faq" class="transition hover:text-[#fae3aa]">FAQ</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button type="button" id="firework-btn" class="inline-flex items-center gap-1.5 rounded-full border border-[#e6c27a]/35 bg-[#e6c27a]/10 px-3.5 py-1.5 text-xs font-semibold text-[#fae3aa] transition hover:bg-[#e6c27a]/20">
+          🎆 Салют
+        </button>
+        <a href="index.html" class="rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-xs font-semibold text-[#faf5ea]/80 transition hover:border-[#e6c27a]/40 hover:text-white">
+          ← На главную
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="relative z-10">
+    <!-- Hero -->
+    <section class="mx-auto max-w-6xl px-4 pt-10 pb-12 sm:px-6 sm:pt-14">
+      <div class="grid items-center gap-10 lg:grid-cols-12">
+        <div class="lg:col-span-7">
+          <div class="ruby-badge inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-semibold text-[#fae3aa]">
+            <span class="h-1.5 w-1.5 rounded-full bg-[#fae3aa] animate-pulse"></span>
+            Новогодняя коллекция · Доставка до 31 декабря
+          </div>
+
+          <h1 class="mt-5 font-display text-4xl font-extrabold leading-[1.06] tracking-tight text-[#faf5ea] sm:text-5xl lg:text-[3.75rem]">
+            Волшебство подарков к <span class="font-serif-accent text-gold-gradient font-semibold text-[1.12em] tracking-normal">Новому 2027 году</span>
+          </h1>
+
+          <p class="mt-5 max-w-xl text-sm leading-relaxed text-[#e6decb]/85 sm:text-base">
+            Лимитированные подарочные боксы с гаджетами, аксессуарами и мерчем в бархатной праздничной упаковке. Выберите бюджет, пройдите мини-квиз или откройте адвент-бонус.
+          </p>
+
+          <div class="mt-8 flex flex-wrap items-center gap-3">
+            <a href="#picker" class="gold-btn inline-flex min-h-[50px] items-center justify-center gap-2 rounded-full px-8 text-sm font-bold">
+              Выбрать подарок
+            </a>
+            <button type="button" id="surprise-btn" class="inline-flex min-h-[50px] items-center justify-center gap-2 rounded-full border border-[#e6c27a]/40 bg-[#071e19]/80 px-6 text-sm font-semibold text-[#fae3aa] transition hover:bg-[#e6c27a]/15">
+              🎁 Мне повезёт
+            </button>
+          </div>
+
+          <div class="mt-8 grid max-w-xl grid-cols-3 gap-3 border-t border-[#e6c27a]/20 pt-5 text-xs">
+            <div>
+              <div class="font-display text-base font-extrabold tabular-nums text-[#fae3aa]">0 ₽</div>
+              <div class="mt-0.5 text-[#d6cebc]/70">Подарочная упаковка</div>
+            </div>
+            <div>
+              <div class="font-display text-base font-extrabold tabular-nums text-[#fae3aa]">−15%</div>
+              <div class="mt-0.5 text-[#d6cebc]/70">Скидка NEW2027</div>
+            </div>
+            <div>
+              <div class="font-display text-base font-extrabold tabular-nums text-[#fae3aa]">1–2 дня</div>
+              <div class="mt-0.5 text-[#d6cebc]/70">Экспресс-доставка</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Countdown Card -->
+        <div class="lg:col-span-5">
+          <div class="luxe-card float-slow relative overflow-hidden rounded-[2rem] p-6 sm:p-8">
+            <div class="ribbon-corner">NEW YEAR</div>
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-bold uppercase tracking-[0.2em] text-[#e6c27a]">До боя курантов</span>
+              <span class="rounded-full border border-[#e6c27a]/35 bg-[#8e1d2f]/60 px-2.5 py-0.5 text-[10px] font-bold tabular-nums text-[#fae3aa]">2027</span>
+            </div>
+
+            <div class="mt-6 grid grid-cols-4 gap-2.5 text-center">
+              <div class="rounded-2xl border border-[#e6c27a]/25 bg-[#030d0b]/70 py-4">
+                <div id="cd-days" class="font-display text-2xl font-extrabold tabular-nums text-[#faf5ea] sm:text-3xl">00</div>
+                <div class="mt-1 text-[10px] font-semibold uppercase tracking-widest text-[#e6c27a]/75">дн</div>
+              </div>
+              <div class="rounded-2xl border border-[#e6c27a]/25 bg-[#030d0b]/70 py-4">
+                <div id="cd-hours" class="font-display text-2xl font-extrabold tabular-nums text-[#faf5ea] sm:text-3xl">00</div>
+                <div class="mt-1 text-[10px] font-semibold uppercase tracking-widest text-[#e6c27a]/75">ч</div>
+              </div>
+              <div class="rounded-2xl border border-[#e6c27a]/25 bg-[#030d0b]/70 py-4">
+                <div id="cd-mins" class="font-display text-2xl font-extrabold tabular-nums text-[#faf5ea] sm:text-3xl">00</div>
+                <div class="mt-1 text-[10px] font-semibold uppercase tracking-widest text-[#e6c27a]/75">мин</div>
+              </div>
+              <div class="rounded-2xl border border-[#e6c27a]/45 bg-[#8e1d2f]/35 py-4">
+                <div id="cd-secs" class="font-display text-2xl font-extrabold tabular-nums text-[#fae3aa] sm:text-3xl">00</div>
+                <div class="mt-1 text-[10px] font-semibold uppercase tracking-widest text-[#fae3aa]/80">сек</div>
+              </div>
+            </div>
+
+            <div class="mt-6 rounded-2xl border border-[#e6c27a]/20 bg-[#030d0b]/50 p-4 text-xs leading-relaxed text-[#e6decb]/80">
+              ✨ <strong class="text-[#fae3aa]">Интерактив:</strong> кликайте в любом пустом месте экрана, чтобы запускать золотой праздничный салют.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Marquee Banner -->
+    <div class="marquee-wrap py-3.5 text-xs font-bold uppercase tracking-[0.22em] text-[#fae3aa]">
+      <div class="marquee-track">
+        <span>✦ Доставка до 31 декабря</span>
+        <span>✦ Промокод NEW2027 на −15%</span>
+        <span>✦ Бархатная упаковка 0 ₽</span>
+        <span>✦ Открытка с вашей подписью</span>
+        <span>✦ Гарантия на гаджеты 1 год</span>
+        <span>✦ Корпоративные заказы от 10 шт.</span>
+        <span>✦ Доставка до 31 декабря</span>
+        <span>✦ Промокод NEW2027 на −15%</span>
+        <span>✦ Бархатная упаковка 0 ₽</span>
+        <span>✦ Открытка с вашей подписью</span>
+        <span>✦ Гарантия на гаджеты 1 год</span>
+        <span>✦ Корпоративные заказы от 10 шт.</span>
+      </div>
+    </div>
+
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <!-- Gift Picker -->
+      <section id="picker" class="pt-16">
+        <div class="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-[0.22em] text-[#e6c27a]">Интерактивный подборщик</span>
+            <h2 class="mt-2 font-display text-3xl font-extrabold tracking-tight text-[#faf5ea] sm:text-4xl">
+              Коллекция боксов по бюджету
+            </h2>
+          </div>
+          <div id="budget-filters" class="flex flex-wrap gap-2">
+            <button type="button" data-budget="all" class="budget-chip is-active rounded-full px-4 py-2 text-xs font-semibold">Все боксы</button>
+            <button type="button" data-budget="1500" class="budget-chip rounded-full px-4 py-2 text-xs font-semibold">до 2 500 ₽</button>
+            <button type="button" data-budget="5000" class="budget-chip rounded-full px-4 py-2 text-xs font-semibold">3 000 – 7 000 ₽</button>
+            <button type="button" data-budget="15000" class="budget-chip rounded-full px-4 py-2 text-xs font-semibold">от 8 000 ₽</button>
+          </div>
+        </div>
+
+        <div id="gifts-grid" class="mt-9 grid gap-6 sm:grid-cols-2 lg:grid-cols-3"></div>
+      </section>
+
+      <div class="ornament-divider my-16 text-sm">✦ 🎁 ✦</div>
+
+      <!-- Mini Quiz: Кому дарим? -->
+      <section id="quiz">
+        <div class="luxe-card rounded-[2rem] p-6 sm:p-10">
+          <div class="grid gap-8 lg:grid-cols-12 lg:items-center">
+            <div class="lg:col-span-7">
+              <span class="text-xs font-bold uppercase tracking-[0.22em] text-[#e6c27a]">Подбор за 10 секунд</span>
+              <h2 class="mt-2 font-display text-3xl font-extrabold text-[#faf5ea] sm:text-4xl">
+                Кому вы ищете подарок?
+              </h2>
+              <p class="mt-2 text-sm text-[#e6decb]/80">Выберите интересы получателя и комфортный бюджет — мы сразу предложим идеальный бокс.</p>
+
+              <div class="mt-6 space-y-5">
+                <div>
+                  <div class="mb-2 text-xs font-bold uppercase tracking-wider text-[#e6c27a]/90">1. Что любит получатель?</div>
+                  <div class="flex flex-wrap gap-2" id="quiz-vibe">
+                    <button type="button" data-vibe="cozy" class="quiz-chip is-active rounded-full px-4 py-2 text-xs font-semibold">☕ Уют и кофе</button>
+                    <button type="button" data-vibe="tech" class="quiz-chip rounded-full px-4 py-2 text-xs font-semibold">💻 Гаджеты и работа</button>
+                    <button type="button" data-vibe="gaming" class="quiz-chip rounded-full px-4 py-2 text-xs font-semibold">🎮 Гейминг и стиль</button>
+                  </div>
+                </div>
+                <div>
+                  <div class="mb-2 text-xs font-bold uppercase tracking-wider text-[#e6c27a]/90">2. Примерный бюджет</div>
+                  <div class="flex flex-wrap gap-2" id="quiz-budget">
+                    <button type="button" data-qb="1500" class="quiz-chip rounded-full px-4 py-2 text-xs font-semibold">до 2 500 ₽</button>
+                    <button type="button" data-qb="5000" class="quiz-chip is-active rounded-full px-4 py-2 text-xs font-semibold">3 000 – 7 000 ₽</button>
+                    <button type="button" data-qb="15000" class="quiz-chip rounded-full px-4 py-2 text-xs font-semibold">от 8 000 ₽</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5">
+              <div id="quiz-result" class="rounded-[1.6rem] border border-[#e6c27a]/35 bg-[#030d0b]/75 p-6 text-center">
+                <div class="text-[10px] font-bold uppercase tracking-[0.2em] text-[#e6c27a]">Наша рекомендация</div>
+                <div id="qr-emoji" class="mt-3 text-5xl">⌨️</div>
+                <h3 id="qr-title" class="mt-3 font-display text-2xl font-extrabold text-[#faf5ea]">Setup Starter 2027</h3>
+                <p id="qr-desc" class="mt-2 text-xs leading-relaxed text-[#e6decb]/80">Сбалансированный сет аксессуаров для ноутбука или ПК.</p>
+                <div id="qr-price" class="mt-4 font-display text-2xl font-extrabold tabular-nums text-[#fae3aa]">4 900 ₽</div>
+                <button type="button" id="qr-open-btn" class="gold-btn mt-5 w-full rounded-full px-6 py-3 text-xs font-bold">
+                  Открыть состав бокса
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="ornament-divider my-16 text-sm">✦ ❄ ✦</div>
+
+      <!-- How We Pack -->
+      <section id="unboxing">
+        <div class="text-center">
+          <span class="text-xs font-bold uppercase tracking-[0.22em] text-[#e6c27a]">Детали имеют значение</span>
+          <h2 class="mt-2 font-display text-3xl font-extrabold text-[#faf5ea] sm:text-4xl">
+            Как мы упаковываем каждый бокс
+          </h2>
+          <p class="mx-auto mt-2 max-w-lg text-sm text-[#e6decb]/75">
+            Вам не придётся искать пакет и ленту 31 декабря — подарок сразу готов к вручению под ёлкой.
+          </p>
+        </div>
+
+        <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <div class="luxe-card rounded-3xl p-6">
+            <div class="flex h-11 w-11 items-center justify-center rounded-2xl border border-[#e6c27a]/35 bg-[#8e1d2f]/35 text-xl">📦</div>
+            <h3 class="mt-4 font-display text-base font-bold text-[#faf5ea]">Плотный картон</h3>
+            <p class="mt-1.5 text-xs leading-relaxed text-[#e6decb]/75">Тёмно-хвойная коробка soft-touch с золотым тиснением и магнитным замком.</p>
+          </div>
+          <div class="luxe-card rounded-3xl p-6">
+            <div class="flex h-11 w-11 items-center justify-center rounded-2xl border border-[#e6c27a]/35 bg-[#8e1d2f]/35 text-xl">🎀</div>
+            <h3 class="mt-4 font-display text-base font-bold text-[#faf5ea]">Атласная лента</h3>
+            <p class="mt-1.5 text-xs leading-relaxed text-[#e6decb]/75">Рубиновая или шампань-лента и аккуратный бант — каждая коробка собирается вручную.</p>
+          </div>
+          <div class="luxe-card rounded-3xl p-6">
+            <div class="flex h-11 w-11 items-center justify-center rounded-2xl border border-[#e6c27a]/35 bg-[#8e1d2f]/35 text-xl">🌲</div>
+            <h3 class="mt-4 font-display text-base font-bold text-[#faf5ea]">Праздничный декор</h3>
+            <p class="mt-1.5 text-xs leading-relaxed text-[#e6decb]/75">Тонкая хвойная веточка и сургучная печать 2027 внутри тишью-бумаги.</p>
+          </div>
+          <div class="luxe-card rounded-3xl p-6">
+            <div class="flex h-11 w-11 items-center justify-center rounded-2xl border border-[#e6c27a]/35 bg-[#8e1d2f]/35 text-xl">💌</div>
+            <h3 class="mt-4 font-display text-base font-bold text-[#faf5ea]">Личная открытка</h3>
+            <p class="mt-1.5 text-xs leading-relaxed text-[#e6decb]/75">Подпишем ваше пожелание бесплатно — можем отправить сразу получателю без чека.</p>
+          </div>
+        </div>
+      </section>
+
+      <div class="ornament-divider my-16 text-sm">✦ 🚚 ✦</div>
+
+      <!-- Delivery Timeline -->
+      <section>
+        <div class="luxe-card rounded-[2rem] p-6 sm:p-10">
+          <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-[0.22em] text-[#e6c27a]">Успеем к празднику</span>
+              <h2 class="mt-2 font-display text-3xl font-extrabold text-[#faf5ea]">График новогодней доставки</h2>
+            </div>
+            <span class="ruby-badge inline-flex self-start rounded-full px-3.5 py-1 text-[11px] font-bold text-[#fae3aa]">До 31 декабря включительно</span>
+          </div>
+
+          <div class="mt-8 grid gap-5 md:grid-cols-3">
+            <div class="rounded-2xl border border-[#e6c27a]/20 bg-[#030d0b]/55 p-5">
+              <div class="font-display text-sm font-extrabold tabular-nums text-[#fae3aa]">Шаг 1 · Сегодня</div>
+              <div class="mt-1.5 font-display text-base font-bold text-[#faf5ea]">Сборка за 2 часа</div>
+              <p class="mt-1.5 text-xs leading-relaxed text-[#e6decb]/75">Проверяем каждый гаджет, упаковываем в бокс и присылаем фото перед отправкой.</p>
+            </div>
+            <div class="rounded-2xl border border-[#e6c27a]/20 bg-[#030d0b]/55 p-5">
+              <div class="font-display text-sm font-extrabold tabular-nums text-[#fae3aa]">Шаг 2 · 1–2 дня</div>
+              <div class="mt-1.5 font-display text-base font-bold text-[#faf5ea]">Курьер или ПВЗ</div>
+              <p class="mt-1.5 text-xs leading-relaxed text-[#e6decb]/75">Экспресс-доставка курьером до двери или СДЭК в любой пункт выдачи с трек-номером.</p>
+            </div>
+            <div class="rounded-2xl border border-[#e6c27a]/35 bg-[#8e1d2f]/25 p-5">
+              <div class="font-display text-sm font-extrabold tabular-nums text-[#fae3aa]">Шаг 3 · До 31 дек</div>
+              <div class="mt-1.5 font-display text-base font-bold text-[#faf5ea]">Подарок под ёлкой</div>
+              <p class="mt-1.5 text-xs leading-relaxed text-[#e6decb]/75">Возможна анонимная доставка напрямую получателю без цены внутри коробки.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="ornament-divider my-16 text-sm">✦ 🎄 ✦</div>
+
+      <!-- Mini Advent Surprise -->
+      <section>
+        <div class="text-center">
+          <span class="text-xs font-bold uppercase tracking-[0.22em] text-[#e6c27a]">Новогодний сюрприз</span>
+          <h2 class="mt-2 font-display text-3xl font-extrabold text-[#faf5ea] sm:text-4xl">
+            Откройте праздничный конверт
+          </h2>
+          <p class="mx-auto mt-2 max-w-md text-sm text-[#e6decb]/75">
+            Нажмите на любую карточку, чтобы получить промокод или приятный бонус к заказу.
+          </p>
+        </div>
+
+        <div id="advent-grid" class="mt-8 grid gap-4 sm:grid-cols-3">
+          <button type="button" data-advent="0" class="advent-card luxe-card rounded-3xl p-6 text-center">
+            <div class="text-4xl">💌</div>
+            <div class="mt-3 font-display text-lg font-bold text-[#fae3aa]">Конверт №1</div>
+            <div class="advent-msg mt-2 text-xs text-[#e6decb]/75">Нажмите, чтобы открыть</div>
+          </button>
+          <button type="button" data-advent="1" class="advent-card luxe-card rounded-3xl p-6 text-center">
+            <div class="text-4xl">🎀</div>
+            <div class="mt-3 font-display text-lg font-bold text-[#fae3aa]">Конверт №2</div>
+            <div class="advent-msg mt-2 text-xs text-[#e6decb]/75">Нажмите, чтобы открыть</div>
+          </button>
+          <button type="button" data-advent="2" class="advent-card luxe-card rounded-3xl p-6 text-center">
+            <div class="text-4xl">🥂</div>
+            <div class="mt-3 font-display text-lg font-bold text-[#fae3aa]">Конверт №3</div>
+            <div class="advent-msg mt-2 text-xs text-[#e6decb]/75">Нажмите, чтобы открыть</div>
+          </button>
+        </div>
+      </section>
+
+      <div class="ornament-divider my-16 text-sm">✦ ★ ✦</div>
+
+      <!-- Reviews -->
+      <section id="reviews">
+        <div class="text-center">
+          <span class="text-xs font-bold uppercase tracking-[0.22em] text-[#e6c27a]">Отзывы покупателей</span>
+          <h2 class="mt-2 font-display text-3xl font-extrabold text-[#faf5ea] sm:text-4xl">
+            Что говорят о наших боксах
+          </h2>
+        </div>
+
+        <div class="mt-9 grid gap-5 md:grid-cols-3">
+          <article class="luxe-card rounded-3xl p-6">
+            <div class="text-sm text-[#e6c27a]">★★★★★</div>
+            <p class="mt-3 text-xs leading-relaxed text-[#e6decb]/85">«Заказывал Midnight Gold Gift брату. Коробка реально выглядит как премиум-бренд, мышь суперлёгкая, даже открытку подписали ровно так, как я просил.»</p>
+            <div class="mt-4 flex items-center gap-3 border-t border-[#e6c27a]/15 pt-3.5">
+              <div class="flex h-8 w-8 items-center justify-center rounded-full bg-[#8e1d2f]/60 text-xs font-bold text-[#fae3aa]">А</div>
+              <div>
+                <div class="text-xs font-bold text-[#faf5ea]">Артём К.</div>
+                <div class="text-[10px] text-[#e6c27a]/70">Midnight Gold Gift</div>
+              </div>
+            </div>
+          </article>
+          <article class="luxe-card rounded-3xl p-6">
+            <div class="text-sm text-[#e6c27a]">★★★★★</div>
+            <p class="mt-3 text-xs leading-relaxed text-[#e6decb]/85">«Взяла Winter Energy Box коллеге — приехал за один день в идеальном состоянии. Лента, бумага тишью и запах кофе сразу создают новогоднее настроение.»</p>
+            <div class="mt-4 flex items-center gap-3 border-t border-[#e6c27a]/15 pt-3.5">
+              <div class="flex h-8 w-8 items-center justify-center rounded-full bg-[#8e1d2f]/60 text-xs font-bold text-[#fae3aa]">Д</div>
+              <div>
+                <div class="text-xs font-bold text-[#faf5ea]">Дарья М.</div>
+                <div class="text-[10px] text-[#e6c27a]/70">Winter Energy Box</div>
+              </div>
+            </div>
+          </article>
+          <article class="luxe-card rounded-3xl p-6">
+            <div class="text-sm text-[#e6c27a]">★★★★★</div>
+            <p class="mt-3 text-xs leading-relaxed text-[#e6decb]/85">«Очень удобно, что прислали фото готового бокса перед отправкой. Всё чётко, стильно и без лишней суеты перед праздниками.»</p>
+            <div class="mt-4 flex items-center gap-3 border-t border-[#e6c27a]/15 pt-3.5">
+              <div class="flex h-8 w-8 items-center justify-center rounded-full bg-[#8e1d2f]/60 text-xs font-bold text-[#fae3aa]">М</div>
+              <div>
+                <div class="text-xs font-bold text-[#faf5ea]">Максим С.</div>
+                <div class="text-[10px] text-[#e6c27a]/70">Setup Starter 2027</div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <div class="ornament-divider my-16 text-sm">✦ ? ✦</div>
+
+      <!-- FAQ -->
+      <section id="faq" class="mx-auto max-w-3xl">
+        <div class="text-center">
+          <span class="text-xs font-bold uppercase tracking-[0.22em] text-[#e6c27a]">Частые вопросы</span>
+          <h2 class="mt-2 font-display text-3xl font-extrabold text-[#faf5ea] sm:text-4xl">
+            Всё, что важно знать
+          </h2>
+        </div>
+
+        <div class="mt-8 space-y-3">
+          <details class="faq-item luxe-card rounded-2xl p-5" open>
+            <summary class="flex items-center justify-between gap-4 font-display text-sm font-bold text-[#faf5ea]">
+              Успеет ли подарок приехать до Нового года?
+              <span class="faq-icon text-xl text-[#e6c27a]">+</span>
+            </summary>
+            <p class="mt-3 text-xs leading-relaxed text-[#e6decb]/80">Да, при заказе до 29 декабря мы доставляем курьером по городу за 1 день. В регионы отправляем экспресс-доставкой СДЭК в день заказа.</p>
+          </details>
+          <details class="faq-item luxe-card rounded-2xl p-5">
+            <summary class="flex items-center justify-between gap-4 font-display text-sm font-bold text-[#faf5ea]">
+              Можно ли отправить бокс напрямую получателю без цены?
+              <span class="faq-icon text-xl text-[#e6c27a]">+</span>
+            </summary>
+            <p class="mt-3 text-xs leading-relaxed text-[#e6decb]/80">Конечно! Просто напишите об этом при оформлении в Telegram — мы уберём чек и вложим подписанную открытку с вашим текстом.</p>
+          </details>
+          <details class="faq-item luxe-card rounded-2xl p-5">
+            <summary class="flex items-center justify-between gap-4 font-display text-sm font-bold text-[#faf5ea]">
+              Есть ли корпоративные заказы для команды?
+              <span class="faq-icon text-xl text-[#e6c27a]">+</span>
+            </summary>
+            <p class="mt-3 text-xs leading-relaxed text-[#e6decb]/80">Да, собираем партии от 10 до 200 боксов со скидкой до 20% и возможностью нанести ваш логотип на коробку или открытку.</p>
+          </details>
+          <details class="faq-item luxe-card rounded-2xl p-5">
+            <summary class="flex items-center justify-between gap-4 font-display text-sm font-bold text-[#faf5ea]">
+              Как применить промокод из адвент-конверта?
+              <span class="faq-icon text-xl text-[#e6c27a]">+</span>
+            </summary>
+            <p class="mt-3 text-xs leading-relaxed text-[#e6decb]/80">Скопируйте промокод NEW2027 и укажите его в сообщении менеджеру в Telegram при подтверждении заказа — скидка 15% применится сразу.</p>
+          </details>
+        </div>
+      </section>
+
+      <!-- Corporate CTA -->
+      <section class="mt-16 pb-20">
+        <div class="luxe-card relative overflow-hidden rounded-[2rem] p-8 text-center sm:p-12">
+          <div class="ruby-badge mx-auto inline-flex rounded-full px-4 py-1 text-[11px] font-bold text-[#fae3aa]">Для компаний и команд</div>
+          <h2 class="mt-4 font-display text-3xl font-extrabold text-[#faf5ea] sm:text-4xl">
+            Нужны подарки от 10 штук?
+          </h2>
+          <p class="mx-auto mt-3 max-w-lg text-sm text-[#e6decb]/80">
+            Соберём корпоративную партию с вашим логотипом, забрендированной открыткой и единой доставкой по офисам или каждому сотруднику домой.
+          </p>
+          <a href="https://t.me/neftysh?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82!%20%D0%98%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D1%8E%D1%82%20%D0%BA%D0%BE%D1%80%D0%BF%D0%BE%D1%80%D0%B0%D1%82%D0%B8%D0%B2%D0%BD%D1%8B%D0%B5%20%D0%BD%D0%BE%D0%B2%D0%BE%D0%B3%D0%BE%D0%B4%D0%BD%D0%B8%D0%B5%20%D0%B1%D0%BE%D0%BA%D1%81%D1%8B." target="_blank" rel="noopener noreferrer" class="gold-btn mt-7 inline-flex min-h-[50px] items-center justify-center rounded-full px-8 text-sm font-bold">
+            Запросить прайс в Telegram
+          </a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="relative z-10 border-t border-[#e6c27a]/15 bg-[#030c0a]/85 py-8 text-center text-xs text-[#d6cebc]/65">
+    <p>© 2027 Nefsy Gift Lab · Премиальный новогодний демо-концепт</p>
+  </footer>
+
+  <!-- Order / Box Modal -->
+  <div id="box-modal" class="modal-backdrop fixed inset-0 z-50 hidden items-center justify-center p-4" role="dialog" aria-modal="true">
+    <div class="luxe-card relative w-full max-w-md overflow-hidden rounded-[2rem] p-6 sm:p-8 text-[#faf5ea]">
+      <div class="ribbon-corner">LIMITED</div>
+      <button type="button" id="box-modal-close" class="absolute top-4 right-4 z-10 flex h-9 w-9 items-center justify-center rounded-full border border-[#e6c27a]/30 bg-[#041310]/80 text-[#fae3aa] hover:bg-[#e6c27a]/20">✕</button>
+      <div id="modal-emoji" class="text-5xl">🎁</div>
+      <span id="modal-tag" class="ruby-badge mt-3 inline-flex rounded-full px-3 py-1 text-[11px] font-bold text-[#fae3aa]"></span>
+      <h3 id="modal-title" class="mt-3 font-display text-2xl font-extrabold text-[#faf5ea]"></h3>
+      <p id="modal-desc" class="mt-2 text-sm leading-relaxed text-[#e6decb]/85"></p>
+      <ul id="modal-items" class="mt-4 space-y-2 border-t border-[#e6c27a]/15 pt-4 text-xs text-[#faf5ea]/90"></ul>
+      <div class="mt-5 flex items-baseline justify-between border-t border-[#e6c27a]/20 pt-4">
+        <span class="text-xs text-[#e6c27a]/80">Итого с подарочной упаковкой</span>
+        <span id="modal-price" class="font-display text-2xl font-extrabold tabular-nums text-[#fae3aa]"></span>
+      </div>
+      <div class="mt-6 flex gap-2.5">
+        <a id="modal-tg-order" href="https://t.me/neftysh" target="_blank" rel="noopener noreferrer" class="gold-btn inline-flex min-h-[48px] flex-1 items-center justify-center rounded-full px-5 text-sm font-bold">
+          Заказать в Telegram
+        </a>
+        <button type="button" id="modal-copy-btn" class="inline-flex min-h-[48px] items-center justify-center rounded-full border border-[#e6c27a]/35 bg-white/5 px-4 text-xs font-semibold text-[#fae3aa] hover:bg-[#e6c27a]/15">
+          Копия
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      // Garland
+      const garland = document.getElementById("garland");
+      const bulbClasses = ["bulb-gold", "bulb-warm", "bulb-ruby"];
+      const bulbCount = Math.max(12, Math.floor(window.innerWidth / 58));
+      for (let i = 0; i < bulbCount; i++) {
+        const b = document.createElement("span");
+        b.className = "bulb " + bulbClasses[i % bulbClasses.length];
+        b.style.animationDelay = ((i * 0.35) % 2.8).toFixed(2) + "s";
+        garland.appendChild(b);
+      }
+
+      const GIFTS = [
+        {
+          id: "g1", budget: "1500", vibe: "tech",
+          tag: "Хит до 2 500 ₽", emoji: "🎧",
+          title: "Cozy Desk Mini", price: "1 990 ₽",
+          desc: "Компактный набор для уютного рабочего стола и зимних вечеров.",
+          items: ["Подставка под телефон с гравировкой", "Кабель Type-C в тканевой оплётке", "Открытка с пожеланием на 2027"]
+        },
+        {
+          id: "g2", budget: "1500", vibe: "cozy",
+          tag: "Для кофеманов", emoji: "☕",
+          title: "Winter Energy Box", price: "2 490 ₽",
+          desc: "Всё, чтобы бодро начать январь и не мёрзнуть по дороге.",
+          items: ["Термокружка 450 мл матовая", "Дрип-пакеты спешелти кофе (6 шт.)", "Подарочный тубус с атласной лентой"]
+        },
+        {
+          id: "g3", budget: "5000", vibe: "tech",
+          tag: "Бестселлер", emoji: "⌨️",
+          title: "Setup Starter 2027", price: "4 900 ₽",
+          desc: "Сбалансированный сет аксессуаров для ноутбука или ПК.",
+          items: ["Увеличенный коврик 90×40 см", "LED-подсветка монитора с диммером", "Бархатная салфетка и подарочный бокс"]
+        },
+        {
+          id: "g4", budget: "5000", vibe: "cozy",
+          tag: "Для путешествий", emoji: "🔋",
+          title: "Nomad Tech Kit", price: "6 490 ₽",
+          desc: "Набор гаджетов, чтобы всегда оставаться на связи.",
+          items: ["Пауэрбанк 10 000 mAh MagSafe", "Складной адаптер GaN 45W", "Непромокаемый дорожный органайзер"]
+        },
+        {
+          id: "g5", budget: "15000", vibe: "tech",
+          tag: "Премиум", emoji: "🚀",
+          title: "Creator Pro Box", price: "11 900 ₽",
+          desc: "Максимальный комплект для работы, стримов и контента.",
+          items: ["Беспроводной петличный микрофон", "Портативный RGB-свет", "Штатив-трипод и жёсткий кейс"]
+        },
+        {
+          id: "g6", budget: "15000", vibe: "gaming",
+          tag: "Limited Edition", emoji: "🎮",
+          title: "Midnight Gold Gift", price: "14 990 ₽",
+          desc: "Лимитированный новогодний бокс в чёрно-золотой коробке.",
+          items: ["Игровая мышь 49 г (беспроводная)", "Скоростной коврик control", "Фирменный худи оверсайз + стикеры"]
+        }
+      ];
+
+      let activeBudget = "all";
+      const grid = document.getElementById("gifts-grid");
+      const modal = document.getElementById("box-modal");
+
+      function renderGifts() {
+        const list = activeBudget === "all" ? GIFTS : GIFTS.filter((g) => g.budget === activeBudget);
+        grid.innerHTML = list.map((g) => `
+          <article class="luxe-card relative flex flex-col justify-between overflow-hidden rounded-[1.85rem] p-6">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-4xl drop-shadow">${g.emoji}</span>
+                <span class="ruby-badge rounded-full px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-[#fae3aa]">${g.tag}</span>
+              </div>
+              <h3 class="mt-4 font-display text-xl font-extrabold tracking-tight text-[#faf5ea]">${g.title}</h3>
+              <p class="mt-2 text-xs leading-relaxed text-[#e6decb]/80">${g.desc}</p>
+              <ul class="mt-4 space-y-2 border-t border-[#e6c27a]/15 pt-3.5 text-xs text-[#faf5ea]/90">
+                ${g.items.map((i) => `<li class="flex items-center gap-2"><span class="text-[#e6c27a]">✦</span>${i}</li>`).join("")}
+              </ul>
+            </div>
+            <div class="mt-6 flex items-center justify-between gap-3 border-t border-[#e6c27a]/15 pt-4">
+              <span class="font-display text-2xl font-extrabold tabular-nums tracking-tight text-[#fae3aa]">${g.price}</span>
+              <button type="button" data-gid="${g.id}" class="open-box-btn gold-btn rounded-full px-5 py-2.5 text-xs font-bold">
+                Выбрать бокс
+              </button>
+            </div>
+          </article>
+        `).join("");
+
+        grid.querySelectorAll(".open-box-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const g = GIFTS.find((x) => x.id === btn.getAttribute("data-gid"));
+            if (g) openBox(g);
+          });
+        });
+      }
+
+      function openBox(g) {
+        launchFirework(window.innerWidth * 0.5, window.innerHeight * 0.35);
+        document.getElementById("modal-emoji").textContent = g.emoji;
+        document.getElementById("modal-tag").textContent = g.tag;
+        document.getElementById("modal-title").textContent = g.title;
+        document.getElementById("modal-desc").textContent = g.desc;
+        document.getElementById("modal-items").innerHTML = g.items.map((i) => `<li class="flex items-center gap-2"><span class="text-[#e6c27a]">✦</span>${i}</li>`).join("");
+        document.getElementById("modal-price").textContent = g.price;
+        const msg = `Хочу заказать новогодний бокс «${g.title}» (${g.price}) в праздничной упаковке. Промокод: NEW2027`;
+        document.getElementById("modal-tg-order").href = `https://t.me/neftysh?text=${encodeURIComponent(msg)}`;
+        document.getElementById("modal-copy-btn").onclick = () => {
+          navigator.clipboard?.writeText(msg);
+          document.getElementById("modal-copy-btn").textContent = "Готово ✓";
+          setTimeout(() => (document.getElementById("modal-copy-btn").textContent = "Копия"), 1500);
+        };
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+      }
+
+      document.getElementById("box-modal-close").addEventListener("click", () => {
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+      });
+      modal.addEventListener("click", (e) => {
+        if (e.target === modal) {
+          modal.classList.add("hidden");
+          modal.classList.remove("flex");
+        }
+      });
+
+      document.querySelectorAll(".budget-chip").forEach((chip) => {
+        chip.addEventListener("click", () => {
+          activeBudget = chip.getAttribute("data-budget");
+          document.querySelectorAll(".budget-chip").forEach((c) => c.classList.remove("is-active"));
+          chip.classList.add("is-active");
+          renderGifts();
+        });
+      });
+
+      document.getElementById("surprise-btn").addEventListener("click", () => {
+        const pick = GIFTS[Math.floor(Math.random() * GIFTS.length)];
+        openBox(pick);
+      });
+
+      // Quiz logic
+      let qVibe = "cozy", qBudget = "5000";
+      let currentQuizGift = GIFTS[2];
+      function updateQuiz() {
+        let match = GIFTS.find((g) => g.budget === qBudget && g.vibe === qVibe)
+          || GIFTS.find((g) => g.budget === qBudget)
+          || GIFTS.find((g) => g.vibe === qVibe)
+          || GIFTS[2];
+        currentQuizGift = match;
+        document.getElementById("qr-emoji").textContent = match.emoji;
+        document.getElementById("qr-title").textContent = match.title;
+        document.getElementById("qr-desc").textContent = match.desc;
+        document.getElementById("qr-price").textContent = match.price;
+      }
+      document.querySelectorAll("#quiz-vibe .quiz-chip").forEach((c) => {
+        c.addEventListener("click", () => {
+          qVibe = c.getAttribute("data-vibe");
+          document.querySelectorAll("#quiz-vibe .quiz-chip").forEach((x) => x.classList.remove("is-active"));
+          c.classList.add("is-active");
+          updateQuiz();
+        });
+      });
+      document.querySelectorAll("#quiz-budget .quiz-chip").forEach((c) => {
+        c.addEventListener("click", () => {
+          qBudget = c.getAttribute("data-qb");
+          document.querySelectorAll("#quiz-budget .quiz-chip").forEach((x) => x.classList.remove("is-active"));
+          c.classList.add("is-active");
+          updateQuiz();
+        });
+      });
+      document.getElementById("qr-open-btn").addEventListener("click", () => openBox(currentQuizGift));
+      updateQuiz();
+
+      // Advent envelopes
+      const adventRewards = [
+        "Промокод NEW2027 — скидка 15% на любой бокс!",
+        "Бесплатная открытка с персональной подписью ✨",
+        "Приоритетная доставка за 24 часа к празднику 🎄"
+      ];
+      document.querySelectorAll(".advent-card").forEach((card) => {
+        card.addEventListener("click", () => {
+          const idx = Number(card.getAttribute("data-advent"));
+          card.classList.add("is-opened");
+          card.querySelector(".advent-msg").textContent = adventRewards[idx];
+          card.querySelector(".advent-msg").className = "advent-msg mt-2 text-xs font-semibold text-[#fae3aa]";
+          const rect = card.getBoundingClientRect();
+          launchFirework(rect.left + rect.width / 2, rect.top + rect.height / 2);
+        });
+      });
+
+      // Countdown to Jan 1, 2027
+      function updateCountdown() {
+        const target = new Date("2027-01-01T00:00:00").getTime();
+        const diff = Math.max(0, target - Date.now());
+        const pad = (n) => String(n).padStart(2, "0");
+        document.getElementById("cd-days").textContent = pad(Math.floor(diff / 86400000));
+        document.getElementById("cd-hours").textContent = pad(Math.floor((diff % 86400000) / 3600000));
+        document.getElementById("cd-mins").textContent = pad(Math.floor((diff % 3600000) / 60000));
+        document.getElementById("cd-secs").textContent = pad(Math.floor((diff % 60000) / 1000));
+      }
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+
+      // Canvas snowfall & fireworks
+      const canvas = document.getElementById("fx-canvas");
+      const ctx = canvas.getContext("2d");
+      let w = (canvas.width = window.innerWidth);
+      let h = (canvas.height = window.innerHeight);
+      window.addEventListener("resize", () => {
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
+      });
+
+      const snow = Array.from({ length: 80 }, () => ({
+        x: Math.random() * w, y: Math.random() * h,
+        r: Math.random() * 2.2 + 0.6,
+        vy: Math.random() * 0.65 + 0.2,
+        vx: (Math.random() - 0.5) * 0.35,
+        a: Math.random() * 0.55 + 0.2,
+        gold: Math.random() < 0.28
+      }));
+
+      const sparks = [];
+      const palette = ["#fae3aa", "#e6c27a", "#ffffff", "#ff6b81", "#c79a42"];
+
+      function launchFirework(x, y) {
+        for (let i = 0; i < 42; i++) {
+          const ang = (Math.PI * 2 * i) / 42 + (Math.random() - 0.5) * 0.2;
+          const spd = Math.random() * 4 + 1.2;
+          sparks.push({
+            x, y,
+            vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd,
+            life: 1, r: Math.random() * 2.4 + 1.2,
+            color: palette[Math.floor(Math.random() * palette.length)]
+          });
+        }
+      }
+
+      document.getElementById("firework-btn").addEventListener("click", (e) => {
+        e.stopPropagation();
+        launchFirework(w * (0.25 + Math.random() * 0.5), h * (0.2 + Math.random() * 0.3));
+      });
+
+      window.addEventListener("click", (e) => {
+        if (e.target.closest("button, a, summary, .luxe-card")) return;
+        launchFirework(e.clientX, e.clientY);
+      });
+
+      function tick() {
+        ctx.clearRect(0, 0, w, h);
+        for (const p of snow) {
+          p.y += p.vy; p.x += p.vx;
+          if (p.y > h) { p.y = -5; p.x = Math.random() * w; }
+          if (p.x > w) p.x = 0;
+          if (p.x < 0) p.x = w;
+          ctx.fillStyle = p.gold ? `rgba(250, 227, 170, ${p.a})` : `rgba(255, 250, 240, ${p.a})`;
+          ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
+        }
+        for (let i = sparks.length - 1; i >= 0; i--) {
+          const s = sparks[i];
+          s.x += s.vx; s.y += s.vy; s.vy += 0.04; s.life -= 0.017;
+          if (s.life <= 0) { sparks.splice(i, 1); continue; }
+          ctx.globalAlpha = s.life; ctx.fillStyle = s.color;
+          ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+        requestAnimationFrame(tick);
+      }
+
+      renderGifts();
+      tick();
+    })();
+  </script>
+</body>
+</html>

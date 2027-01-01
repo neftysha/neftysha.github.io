@@ -9,7 +9,7 @@
   <a href="https://USERNAME.github.io/nefsy-studio/">
     <img src="https://img.shields.io/badge/LIVE_DEMO-000000?style=for-the-badge&logo=vercel&logoColor=white" alt="Live Demo"/>
   </a>
-  <a href="https://t.me/YOUR_TELEGRAM">
+  <a href="https://t.me/neftysh">
     <img src="https://img.shields.io/badge/TELEGRAM-26A5E4?style=for-the-badge&logo=telegram&logoColor=white" alt="Telegram"/>
   </a>
   <img src="https://img.shields.io/badge/DEPLOY-GITHUB_PAGES-222222?style=for-the-badge&logo=github&logoColor=white" alt="GitHub Pages"/>

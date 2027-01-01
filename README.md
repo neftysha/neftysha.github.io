@@ -6,7 +6,7 @@
 Разработка кастомных лендингов, портфолио и нишевых демо-проектов с акцентом на эстетику, скорость и мобильную адаптацию.
 
 <p>
-  <a href="https://[neftysha.github.io](https://github.com/neftysha/neftysha.github.io/tree/main)/nefsy-studio/">
+  <a href="https://neftysha.github.io/nefsy-studio/">
     <img src="https://img.shields.io/badge/LIVE_DEMO-000000?style=for-the-badge&logo=vercel&logoColor=white" alt="Live Demo"/>
   </a>
   <a href="https://t.me/neftysh">
@@ -50,7 +50,7 @@
 ## Заказать сайт или разбор
 
 Нужен сайт под ваш бизнес или хотите понять, почему текущий теряет клиентов?  
-Напишите в Telegram — сделаю **короткий текстовый разбор** вашего сайта или предложу структуру нового. Без воды, спама и навязывания.
+Напишите в [Telegram (@neftysh)](https://t.me/neftysh) — сделаю **короткий текстовый разбор** вашего сайта или предложу структуру нового. Без воды, спама и навязывания.
 
 <div align="center">
   <br>
